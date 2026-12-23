@@ -148,6 +148,10 @@ class HEADERS(dict, Enum):  # type: ignore[misc]
 class XIAOMI_URLS(str, Enum):
     SERVICE_LOGIN = "https://account.xiaomi.com/pass/serviceLogin"
     SERVICE_LOGIN_AUTH2 = "https://account.xiaomi.com/pass/serviceLoginAuth2"
+    IDENTITY_LIST = "https://account.xiaomi.com/identity/list"
+    SEND_EMAIL_TICKET = "https://account.xiaomi.com/identity/auth/sendEmailTicket"
+    VERIFY_EMAIL = "https://account.xiaomi.com/identity/auth/verifyEmail"
+    IDENTITY_RESULT_CHECK = "https://account.xiaomi.com/identity/result/check"
 
 
 class XIAOMI_HEADERS(dict, Enum):  # type: ignore[misc]

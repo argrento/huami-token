@@ -12,6 +12,10 @@ from .xiaomi import XiaomiClient, XiaomiSession
 from .zepp import ZeppClient, ZeppSession
 
 
+def _prompt_verification_code() -> str:
+    return input("Enter the verification code Xiaomi sent to your e-mail: ")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Obtain Bluetooth Auth key from Amazfit (Zepp) or Xiaomi Mi Fitness."
@@ -86,7 +90,11 @@ def main() -> int:
             case "xiaomi":
                 if args.password is None:
                     args.password = getpass.getpass()
-                xi_session = XiaomiSession(username=args.email, password=args.password)
+                xi_session = XiaomiSession(
+                    username=args.email,
+                    password=args.password,
+                    code_provider=_prompt_verification_code,
+                )
                 xi_session.login()
 
                 if args.bt_keys:
