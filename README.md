@@ -108,6 +108,20 @@ user_id=1234567890
 
 Note: GPS download (`--gps`) is not yet supported for Xiaomi accounts.
 
+### Two-step verification
+
+Xiaomi may ask to verify a login from a new device. huami-token then asks Xiaomi to e-mail you a
+code and prompts for it:
+
+```
+Enter the verification code Xiaomi sent to your e-mail: 123456
+```
+
+Each run requests a new code. Xiaomi limits how many codes it sends; if it refuses
+(`code 70022`), wait several hours before trying again, as every retry counts against the limit.
+Captcha challenges are not supported: sign in once at https://account.xiaomi.com in a browser,
+then retry.
+
 ## AGPS
 
 This script can download AGPS files (requires login):
